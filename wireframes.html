@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medium-Fidelity Wireframes — Rutas Alternas Playa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .wire-grid {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .annotation-badge {
+      background-color: #ef4444;
+      color: white;
+      font-weight: 700;
+      font-size: 11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans">
+
+  <!-- Top Controls for Screenshots -->
+  <div class="bg-slate-900 text-white px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50">
+    <div>
+      <span class="text-xs uppercase tracking-wider text-teal-400 font-semibold">Activity 4 • Medium-Fidelity Wireframes</span>
+      <h1 class="text-sm font-bold">Rutas Alternas Playa — Responsive UI & Annotations</h1>
+    </div>
+    <div class="flex gap-2">
+      <button onclick="setViewport('desktop')" id="btn-desktop" class="px-3 py-1.5 rounded text-xs font-semibold bg-teal-600 text-white">Desktop (1280px)</button>
+      <button onclick="setViewport('tablet')" id="btn-tablet" class="px-3 py-1.5 rounded text-xs font-semibold bg-slate-700 hover:bg-slate-600">Tablet (768px)</button>
+      <button onclick="setViewport('mobile')" id="btn-mobile" class="px-3 py-1.5 rounded text-xs font-semibold bg-slate-700 hover:bg-slate-600">Mobile (390px)</button>
+      <button onclick="toggleModal()" class="px-3 py-1.5 rounded text-xs font-semibold bg-amber-500 text-slate-900 hover:bg-amber-400">Toggle Profile Modal</button>
+    </div>
+  </div>
+
+  <!-- Canvas Wrapper -->
+  <div class="p-6 flex flex-col items-center">
+    
+    <!-- Wireframe Viewport Container -->
+    <div id="viewport-frame" class="w-full max-w-6xl bg-white border-2 border-slate-400 rounded-xl shadow-xl overflow-hidden transition-all duration-300 relative">
+      
+      <!-- [1] Sticky Header -->
+      <header class="bg-slate-200 border-b-2 border-slate-400 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded bg-slate-500 text-white flex items-center justify-center font-bold text-xs">LOGO</div>
+          <span class="font-bold text-slate-800 tracking-tight">Rutas Alternas Playa</span>
+          <span class="annotation-badge" title="Sticky Brand & Search Header">1</span>
+        </div>
+        <div class="flex items-center gap-2 flex-1 max-w-md">
+          <div class="w-full bg-white border border-slate-400 rounded px-3 py-1.5 text-xs text-slate-400 flex justify-between items-center">
+            <span>Search neighborhood or food (e.g., Colosio, Sushi)...</span>
+            <span class="font-bold text-slate-600">🔍</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- [2] Horizontal Category Filter Pills -->
+      <div class="bg-slate-100 border-b border-slate-300 px-4 py-2.5 flex items-center gap-2 overflow-x-auto">
+        <span class="annotation-badge shrink-0">2</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-white shrink-0">All Spots (15)</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-400 text-slate-700 shrink-0">Japanese Food</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-400 text-slate-700 shrink-0">Local Fondas</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-400 text-slate-700 shrink-0">Urban Cenotes</span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-400 text-slate-700 shrink-0">Handicrafts</span>
+      </div>
+
+      <!-- Main Body: Adaptive Split Layout -->
+      <div id="main-layout" class="grid grid-cols-12 min-h-[520px]">
+        
+        <!-- [3] Directory List Sidebar / Bottom Drawer -->
+        <aside id="sidebar-panel" class="col-span-4 border-r-2 border-slate-300 bg-slate-50 p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-slate-500">Peripheral Directory</span>
+            <span class="annotation-badge">3</span>
+          </div>
+
+          <!-- Card 1 -->
+          <div onclick="toggleModal()" class="cursor-pointer bg-white border-2 border-slate-400 rounded-lg p-3 hover:border-slate-700 transition">
+            <div class="flex gap-3">
+              <div class="w-16 h-16 bg-slate-200 border border-slate-300 rounded flex items-center justify-center text-[10px] text-slate-500 shrink-0">[IMG 16:9]</div>
+              <div class="flex-1">
+                <div class="flex justify-between items-start">
+                  <h3 class="text-sm font-bold text-slate-800">Oishii Ramen Colosio</h3>
+                  <span class="text-xs font-bold bg-slate-200 px-1.5 py-0.5 rounded">$$</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Col. Luis Donaldo Colosio</p>
+                <div class="mt-2 flex gap-1.5">
+                  <span class="text-[10px] font-semibold bg-slate-200 px-2 py-0.5 rounded">View Modal</span>
+                  <span class="text-[10px] font-semibold bg-slate-800 text-white px-2 py-0.5 rounded">Route</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div onclick="toggleModal()" class="cursor-pointer bg-white border border-slate-300 rounded-lg p-3 hover:border-slate-700 transition">
+            <div class="flex gap-3">
+              <div class="w-16 h-16 bg-slate-200 border border-slate-300 rounded flex items-center justify-center text-[10px] text-slate-500 shrink-0">[IMG 16:9]</div>
+              <div class="flex-1">
+                <div class="flex justify-between items-start">
+                  <h3 class="text-sm font-bold text-slate-800">Cenote Comunitario Ejido</h3>
+                  <span class="text-xs font-bold bg-slate-200 px-1.5 py-0.5 rounded">$</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Col. Ejido Sur</p>
+                <div class="mt-2 flex gap-1.5">
+                  <span class="text-[10px] font-semibold bg-slate-200 px-2 py-0.5 rounded">View Modal</span>
+                  <span class="text-[10px] font-semibold bg-slate-800 text-white px-2 py-0.5 rounded">Route</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- [4] Interactive Map Canvas -->
+        <main id="map-panel" class="col-span-8 wire-grid bg-slate-100 relative p-4 flex flex-col justify-between">
+          <div class="flex justify-between items-start">
+            <div class="bg-white/90 border border-slate-400 px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-2">
+              <span>Interactive Map Canvas (Leaflet.js / OpenStreetMap)</span>
+              <span class="annotation-badge">4</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <button class="w-8 h-8 bg-white border border-slate-400 rounded font-bold text-sm">+</button>
+              <button class="w-8 h-8 bg-white border border-slate-400 rounded font-bold text-sm">−</button>
+            </div>
+          </div>
+
+          <!-- Simulated Geolocated Pins -->
+          <div class="relative h-64 w-full">
+            <button onclick="toggleModal()" class="absolute top-10 left-1/4 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow border-2 border-white flex items-center gap-1">
+              📍 Oishii Ramen <span class="annotation-badge ml-1">5</span>
+            </button>
+            <button onclick="toggleModal()" class="absolute bottom-12 right-1/3 bg-slate-700 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow border-2 border-white">
+              📍 Cenote Ejido
+            </button>
+            <button onclick="toggleModal()" class="absolute top-24 right-1/4 bg-slate-700 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow border-2 border-white">
+              📍 Fonda Villamar
+            </button>
+          </div>
+
+          <div class="text-[11px] text-slate-500 bg-white/80 border border-slate-300 px-2 py-1 rounded self-end">
+            Excluded Zone: Quinta Avenida Tourist Strip • Showing Peripheral Neighborhoods Only
+          </div>
+        </main>
+      </div>
+
+      <!-- [6] Business Detail Modal Overlay -->
+      <div id="profile-modal" class="hidden absolute inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-40">
+        <div class="bg-white border-2 border-slate-700 rounded-xl max-w-md w-full p-5 shadow-2xl relative">
+          <div class="flex justify-between items-center mb-3">
+            <span class="text-xs font-bold uppercase text-slate-500 flex items-center gap-2">
+              Business Detail Modal <span class="annotation-badge">6</span>
+            </span>
+            <button onclick="toggleModal()" class="text-xs font-bold bg-slate-200 px-2.5 py-1 rounded hover:bg-slate-300">✕ Close</button>
+          </div>
+          <div class="w-full h-36 bg-slate-200 border border-slate-400 rounded-lg flex items-center justify-center text-xs font-semibold text-slate-500 mb-3">
+            [ 16:9 PLACE / DISH PHOTO GALLERY ]
+          </div>
+          <div class="flex justify-between items-center">
+            <h2 class="text-lg font-bold text-slate-900">Oishii Ramen Colosio</h2>
+            <span class="text-xs font-bold bg-slate-200 px-2 py-1 rounded">Price: $$</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">Gastronomy • Col. Luis Donaldo Colosio • Tue–Sun 1:00 PM – 10:00 PM</p>
+          <p class="text-xs text-slate-700 mt-3 border-t border-b border-slate-200 py-2">
+            "Authentic neighborhood Japanese kitchen offering fresh handmade noodles and local hospitality outside the tourist zone."
+          </p>
+          <div class="mt-4 flex flex-col gap-2">
+            <button class="w-full py-2 bg-slate-800 text-white text-xs font-bold rounded flex items-center justify-center gap-2">
+              📍 Open Route in Google Maps (Primary CTA)
+            </button>
+            <button class="w-full py-2 bg-slate-200 border border-slate-500 text-slate-800 text-xs font-bold rounded flex items-center justify-center gap-2">
+              💬 Direct Contact via WhatsApp (Secondary CTA)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Wireframe Annotations Legend Box -->
+    <div class="w-full max-w-6xl mt-6 bg-white border border-slate-300 rounded-xl p-5 shadow-sm">
+      <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Medium-Fidelity Wireframe Annotations</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
+        <div><span class="annotation-badge mr-1.5">1</span> <strong>Sticky Header:</strong> Brand identity & real-time keyword search input.</div>
+        <div><span class="annotation-badge mr-1.5">2</span> <strong>Category Filter Pills:</strong> Horizontal scrollable chips for instant zero-reload filtering.</div>
+        <div><span class="annotation-badge mr-1.5">3</span> <strong>Adaptive Directory Panel:</strong> Fixed left sidebar on Desktop; collapsible bottom drawer on Mobile.</div>
+        <div><span class="annotation-badge mr-1.5">4</span> <strong>Interactive Map Canvas:</strong> Open-source Leaflet.js viewport centered on peripheral neighborhoods.</div>
+        <div><span class="annotation-badge mr-1.5">5</span> <strong>Geolocated Pins:</strong> Interactive markers triggering the business profile modal on click/tap.</div>
+        <div><span class="annotation-badge mr-1.5">6</span> <strong>Business Profile Modal:</strong> Detailed overlay with photos, hours, and external Maps/WhatsApp CTAs.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setViewport(mode) {
+      const frame = document.getElementById('viewport-frame');
+      const layout = document.getElementById('main-layout');
+      const sidebar = document.getElementById('sidebar-panel');
+      const map = document.getElementById('map-panel');
+
+      ['desktop', 'tablet', 'mobile'].forEach(id => {
+        document.getElementById('btn-' + id).className = 'px-3 py-1.5 rounded text-xs font-semibold bg-slate-700 hover:bg-slate-600';
+      });
+      document.getElementById('btn-' + mode).className = 'px-3 py-1.5 rounded text-xs font-semibold bg-teal-600 text-white';
+
+      if (mode === 'desktop') {
+        frame.className = 'w-full max-w-6xl bg-white border-2 border-slate-400 rounded-xl shadow-xl overflow-hidden transition-all duration-300 relative';
+        layout.className = 'grid grid-cols-12 min-h-[520px]';
+        sidebar.className = 'col-span-4 border-r-2 border-slate-300 bg-slate-50 p-4 flex flex-col gap-3 order-1';
+        map.className = 'col-span-8 wire-grid bg-slate-100 relative p-4 flex flex-col justify-between order-2';
+      } else if (mode === 'tablet') {
+        frame.className = 'w-[768px] max-w-full bg-white border-2 border-slate-400 rounded-xl shadow-xl overflow-hidden transition-all duration-300 relative';
+        layout.className = 'grid grid-cols-12 min-h-[520px]';
+        sidebar.className = 'col-span-5 border-r-2 border-slate-300 bg-slate-50 p-3 flex flex-col gap-2.5 order-1';
+        map.className = 'col-span-7 wire-grid bg-slate-100 relative p-4 flex flex-col justify-between order-2';
+      } else if (mode === 'mobile') {
+        frame.className = 'w-[390px] max-w-full bg-white border-4 border-slate-800 rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 relative';
+        layout.className = 'flex flex-col min-h-[560px]';
+        map.className = 'h-72 wire-grid bg-slate-100 relative p-3 flex flex-col justify-between order-1';
+        sidebar.className = 'border-t-2 border-slate-400 bg-slate-50 p-3 flex flex-col gap-2 order-2 rounded-t-2xl -mt-3 z-10 shadow-inner';
+      }
+    }
+
+    function toggleModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

@@ -6,41 +6,78 @@
     <title>Rutas Alternas Playa | Turismo Comunitario y Recreativo</title>
     
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-    <header>
-        <div class="logo-container">
+    <!-- 1. Encabezado Fijo con Buscador en Tiempo Real -->
+    <header class="top-header">
+        <div class="brand-box">
             <img src="logo-rutas_alternas.jpeg" alt="Logo Rutas Alternas Playa">
-            <h1>Rutas Alternas Playa</h1>
+            <span class="brand-name">Rutas Alternas Playa</span>
         </div>
-        <p>Directorio y Mapa Interactivo de Lugares Recreativos y Gastronomía Local</p>
+
+        <div class="search-wrapper">
+            <input type="text" id="buscadorTexto" class="search-input" placeholder="Buscar colonia o comida (ej. Colosio, Ramen, Cenote)..." oninput="aplicarFiltros()">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-add-top" onclick="abrirModal()">+ Agregar Lugar</button>
+            <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
     </header>
 
-    <section class="filter-container">
-        <label for="categoria">Filtrar por Especialidad:</label>
-        <select id="categoria">
-            <option value="todos">Todas las opciones</option>
-            <option value="recreativo">Espacios Recreativos y Cenotes Urbanos</option>
-            <option value="japonesa">Comida Japonesa de Colonia</option>
-            <option value="mexicana">Fondas y Gastronomía Tradicional</option>
-            <option value="artesanias">Talleres Culturales y Artesanías</option>
-        </select>
-        
-        <button class="btn-search" onclick="filtrarMapa()">Filtrar Mapa</button>
-        <button class="btn-add" onclick="abrirModal()">+ Agregar Nuevo Lugar</button>
-        <button class="btn-cancel" onclick="cerrarSesion()" style="margin-left: 10px;">Cerrar Sesión</button>
-    </section>
+    <!-- 2. Píldoras Horizontales de Categoría -->
+    <nav class="pills-bar" id="contenedorPildoras">
+        <button class="pill active" data-cat="todos" onclick="seleccionarCategoria(this, 'todos')">Todas las opciones</button>
+        <button class="pill" data-cat="recreativo" onclick="seleccionarCategoria(this, 'recreativo')">Espacios Recreativos y Cenotes</button>
+        <button class="pill" data-cat="japonesa" onclick="seleccionarCategoria(this, 'japonesa')">Comida Japonesa</button>
+        <button class="pill" data-cat="mexicana" onclick="seleccionarCategoria(this, 'mexicana')">Fondas Tradicionales</button>
+        <button class="pill" data-cat="artesanias" onclick="seleccionarCategoria(this, 'artesanias')">Talleres y Artesanías</button>
+    </nav>
 
-    <main>
-        <div id="map"></div>
-        <h2>Lugares Recreativos y Gastronómicos Recomendados</h2>
-        <div class="cards-grid" id="contenedorTarjetas"></div>
-    </main>
+    <!-- 3. Área Principal Dividida (Sidebar Izquierdo + Mapa Derecho) -->
+    <div class="workspace">
+        <aside class="directory-sidebar">
+            <div class="sidebar-header">
+                <span>Directorio Perimetral</span>
+                <span id="contadorResultados">0 lugares</span>
+            </div>
+            <div class="cards-list" id="contenedorTarjetas"></div>
+        </aside>
 
-    <!-- VENTANA MODAL PARA AGREGAR LUGAR -->
-    <div id="modalAgregar" class="modal">
+        <main class="map-wrapper">
+            <div id="map"></div>
+            <div class="zone-notice">
+                Zona excluida: Franja turística 5ta Avenida • Mostrando colonias locales
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal 1: Ficha Detallada del Lugar -->
+    <div id="modalDetalle" class="modal" onclick="cerrarSiClicFuera(event, 'modalDetalle')">
+        <div class="modal-content">
+            <div class="modal-top-bar">
+                <span id="detalleBadge" class="badge">Categoría</span>
+                <button type="button" class="btn-close-modal" onclick="cerrarModalPorId('modalDetalle')">✕ Cerrar</button>
+            </div>
+            <h3 id="detalleNombre" class="detail-title">Nombre del Lugar</h3>
+            <p id="detalleColonia" class="detail-colonia">Colonia</p>
+            <div class="detail-box">
+                <strong>Especialidad:</strong> <span id="detalleEspecialidad"></span><br>
+                <strong>Coordenadas GPS:</strong> <span id="detalleCoords"></span>
+            </div>
+            <div class="detail-actions">
+                <button type="button" id="btnDetalleMaps" class="btn-search">📍 Cómo Llegar (Google Maps)</button>
+                <button type="button" id="btnDetalleCentrar" class="btn-add">🎯 Centrar pin en el mapa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Formulario para Agregar Nuevo Lugar -->
+    <div id="modalAgregar" class="modal" onclick="cerrarSiClicFuera(event, 'modalAgregar')">
         <div class="modal-content">
             <h3>Agregar Nuevo Lugar</h3>
             <form id="formAgregarLugar" onsubmit="guardarLugarBD(event)">
@@ -67,10 +104,6 @@
             </form>
         </div>
     </div>
-
-    <footer>
-        <p>&copy; 2026 Rutas Alternas Playa - Universidad Tecnológica Riviera Maya (UTRM)</p>
-    </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -107,17 +140,27 @@
 
         let todosLosLugares = [];
         let marcadoresActivos = [];
+        let categoriaSeleccionada = 'todos';
 
-        // 2. Renderizar Marcadores en el Mapa y Tarjetas en la Grilla
+        // 2. Renderizar Marcadores en el Mapa y Tarjetas en la Lista Lateral
         function renderizarLugares(lista) {
             marcadoresActivos.forEach(m => mapa.removeLayer(m));
             marcadoresActivos = [];
 
             const contenedorTarjetas = document.getElementById('contenedorTarjetas');
+            const contador = document.getElementById('contadorResultados');
             if (contenedorTarjetas) contenedorTarjetas.innerHTML = '';
+            if (contador) contador.textContent = `${lista.length} ${lista.length === 1 ? 'lugar' : 'lugares'}`;
 
             if (!lista || lista.length === 0) {
-                if (contenedorTarjetas) contenedorTarjetas.innerHTML = '<p style="text-align:center; width:100%;">No hay lugares registrados para mostrar.</p>';
+                if (contenedorTarjetas) {
+                    contenedorTarjetas.innerHTML = `
+                        <div class="empty-state">
+                            <p>No se encontraron lugares con estos filtros.</p>
+                            <button class="pill" onclick="resetearFiltros()">Restablecer filtros</button>
+                        </div>
+                    `;
+                }
                 return;
             }
 
@@ -131,11 +174,11 @@
                     const marker = L.marker([lat, lng], { icon: iconoCoral })
                         .addTo(mapa)
                         .bindPopup(`
-                            <div style="text-align: center;">
-                                <strong style="color: #2E4F4F; font-size: 14px;">${lugar.nombre}</strong><br>
-                                <span style="font-size: 12px; color: #666;">${lugar.colonia}</span><br>
-                                <span style="font-size: 12px; font-weight: bold; color: #33CCCC;">${lugar.especialidad}</span><br>
-                                <a href="${urlMapas}" target="_blank" style="display: inline-block; margin-top: 6px; padding: 4px 8px; background-color: #FF8080; color: #FFF; border-radius: 4px; text-decoration: none; font-size: 11px;">Cómo Llegar</a>
+                            <div class="popup-box">
+                                <strong>${lugar.nombre}</strong><br>
+                                <span class="popup-colonia">${lugar.colonia}</span><br>
+                                <span class="popup-esp">${lugar.especialidad}</span><br>
+                                <a href="${urlMapas}" target="_blank" class="popup-btn">Cómo Llegar</a>
                             </div>
                         `);
                     marcadoresActivos.push(marker);
@@ -149,7 +192,10 @@
                                 <h3>${lugar.nombre}</h3>
                                 <p><strong>Ubicación:</strong> ${lugar.colonia}</p>
                             </div>
-                            <button class="btn-search" onclick="window.open('${urlMapas}', '_blank')">Cómo Llegar (Maps)</button>
+                            <div class="card-buttons">
+                                <button class="btn-detail" onclick="abrirDetalle(${lugar.id})">Ver Ficha</button>
+                                <button class="btn-search" onclick="window.open('${urlMapas}', '_blank')">Ruta Maps</button>
+                            </div>
                         </article>
                     `;
                     contenedorTarjetas.innerHTML += tarjetaHTML;
@@ -166,25 +212,69 @@
                 })
                 .then(data => {
                     todosLosLugares = data;
-                    renderizarLugares(todosLosLugares);
+                    aplicarFiltros();
                 })
                 .catch(err => console.error('Error al obtener datos de MySQL:', err));
         }
 
         window.onload = cargarDatosMySQL;
 
-        // 4. Filtrar Marcadores por Especialidad
-        function filtrarMapa() {
-            const categoria = document.getElementById('categoria').value;
-            if (categoria === 'todos') {
-                renderizarLugares(todosLosLugares);
-            } else {
-                const filtrados = todosLosLugares.filter(l => l.categoria === categoria);
-                renderizarLugares(filtrados);
-            }
+        // 4. Filtrar por Píldoras y Buscador de Texto en Tiempo Real
+        function seleccionarCategoria(boton, categoria) {
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+            boton.classList.add('active');
+            categoriaSeleccionada = categoria;
+            aplicarFiltros();
         }
 
-        // 5. Control del Modal
+        function aplicarFiltros() {
+            const texto = document.getElementById('buscadorTexto').value.toLowerCase().trim();
+            
+            const filtrados = todosLosLugares.filter(lugar => {
+                const coincideCat = categoriaSeleccionada === 'todos' || lugar.categoria === categoriaSeleccionada;
+                const coincideTexto = !texto ||
+                    lugar.nombre.toLowerCase().includes(texto) ||
+                    lugar.colonia.toLowerCase().includes(texto) ||
+                    lugar.especialidad.toLowerCase().includes(texto);
+                return coincideCat && coincideTexto;
+            });
+
+            renderizarLugares(filtrados);
+        }
+
+        function resetearFiltros() {
+            document.getElementById('buscadorTexto').value = '';
+            const btnTodos = document.querySelector('.pill[data-cat="todos"]');
+            seleccionarCategoria(btnTodos, 'todos');
+        }
+
+        // 5. Control de Modales
+        function abrirDetalle(id) {
+            const lugar = todosLosLugares.find(l => l.id === id);
+            if (!lugar) return;
+
+            let lat = lugar.coordenadas ? parseFloat(lugar.coordenadas[0]) : parseFloat(lugar.latitud);
+            let lng = lugar.coordenadas ? parseFloat(lugar.coordenadas[1]) : parseFloat(lugar.longitud);
+            const urlMapas = lugar.mapsUrl || lugar.google_maps_url || `https://maps.google.com/?q=${lat},${lng}`;
+
+            const badge = document.getElementById('detalleBadge');
+            badge.textContent = lugar.especialidad;
+            badge.className = `badge ${lugar.categoria === 'recreativo' ? 'badge-recreativo' : ''}`;
+
+            document.getElementById('detalleNombre').textContent = lugar.nombre;
+            document.getElementById('detalleColonia').textContent = `📍 ${lugar.colonia}`;
+            document.getElementById('detalleEspecialidad').textContent = lugar.especialidad;
+            document.getElementById('detalleCoords').textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+
+            document.getElementById('btnDetalleMaps').onclick = () => window.open(urlMapas, '_blank');
+            document.getElementById('btnDetalleCentrar').onclick = () => {
+                cerrarModalPorId('modalDetalle');
+                mapa.flyTo([lat, lng], 16);
+            };
+
+            document.getElementById('modalDetalle').style.display = 'flex';
+        }
+
         function abrirModal() {
             document.getElementById('modalAgregar').style.display = 'flex';
         }
@@ -192,6 +282,16 @@
         function cerrarModal() {
             document.getElementById('modalAgregar').style.display = 'none';
             document.getElementById('formAgregarLugar').reset();
+        }
+
+        function cerrarModalPorId(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function cerrarSiClicFuera(event, id) {
+            if (event.target.id === id) {
+                cerrarModalPorId(id);
+            }
         }
 
         // 6. Guardar Nuevo Lugar en Railway
